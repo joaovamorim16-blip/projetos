@@ -1,0 +1,276 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projetos - Inclui+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #444918;
+  --light: #f7f9fa;
+  --text: #222;
+  --gray: #666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: var(--text);
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: #fff;
+  padding: 15px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* HERO */
+.hero {
+  margin-top: 80px;
+  padding: 100px 20px;
+  text-align: center;
+  background: linear-gradient(to right, #fdf6e0, #f7f9fa);
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+.hero p {
+  color: var(--gray);
+  margin-top: 10px;
+}
+
+/* FILTROS */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+  flex-wrap: wrap;
+}
+
+.filtros button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: #ddd;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filtros button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* GRID */
+.projetos {
+  padding: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.card button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 30px;
+  margin-top: 50px;
+}
+
+/* ANIMAÇÃO */
+.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+  header{
+    padding:15px 20px;
+  }
+
+  .hero h1{
+    font-size:28px;
+  }
+
+  .projetos{
+    padding:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Inclui+</div>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="#">Projetos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Projetos que Transformam</h1>
+  <p>Conheça nossas ações e iniciativas sociais.</p>
+</section>
+
+<div class="filtros">
+  <button onclick="filtrar('todos')">Todos</button>
+  <button onclick="filtrar('educacao')">Educação</button>
+  <button onclick="filtrar('acessibilidade')">Acessibilidade</button>
+  <button onclick="filtrar('emprego')">Emprego</button>
+</div>
+
+<section class="projetos">
+
+  <div class="card educacao hidden">
+    <img src="https://i.pinimg.com/736x/ed/4c/9a/ed4c9a2e1cbd0f9d7d0c2d2fa7e5e2c2.jpg">
+    <div class="card-content">
+      <h3>Educação Inclusiva</h3>
+      <p>Ensino acessível para pessoas com deficiência.</p>
+      <button>Saiba mais</button>
+    </div>
+  </div>
+
+  <div class="card acessibilidade hidden">
+    <img src="https://i.pinimg.com/736x/aa/7c/2e/aa7c2e9b2c77e0d65f4c52b4cb59c42d.jpg">
+    <div class="card-content">
+      <h3>Acessibilidade Digital</h3>
+      <p>Sites e apps acessíveis para todos.</p>
+      <button>Saiba mais</button>
+    </div>
+  </div>
+
+  <div class="card emprego hidden">
+    <img src="https://i.pinimg.com/736x/5d/84/42/5d8442e0f1f4c02bde5e1d36d53f9c53.jpg">
+    <div class="card-content">
+      <h3>Empregabilidade</h3>
+      <p>Capacitação profissional e inclusão no mercado.</p>
+      <button>Saiba mais</button>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Instituto Inclusão — Todos os direitos reservados
+</footer>
+
+<script>
+// FILTRO
+function filtrar(categoria){
+  const cards = document.querySelectorAll('.card');
+
+  cards.forEach(card => {
+    if(categoria === 'todos'){
+      card.style.display = 'block';
+    } else {
+      card.style.display = card.classList.contains(categoria) ? 'block' : 'none';
+    }
+  });
+}
+
+// ANIMAÇÃO AO ROLAR
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+```
